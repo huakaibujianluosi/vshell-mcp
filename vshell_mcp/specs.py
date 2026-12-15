@@ -1,8 +1,8 @@
 """vshell 4.9.3 前端 HTTP API 的声明式映射表（61 个 MCP tool）。
 
-约定（见 vshell_mcp_mapping_design.md §4/§6）：
+约定（见 docs/mapping_design.md §4/§6）：
 - 所有路径以 /api 开头；
-- POST 的 params 走 JSON body；GET 的 params 走 JSON body；
+- POST 的 params 走 JSON body，GET 的 params 走 query；
 - 响应包壳 {code, result, message}，出参统一为 result。
 """
 
