@@ -121,7 +121,7 @@
    | `terminal_ws` / `screen_ws` | WS | query string（含 token） |
    | `file_upload` / `runner_upload` | POST | multipart（`file` 字段 + 额外表单字段） |
 
-   > 前端 axios 封装用的是 `config.params`（query string），与当前实现的 POST JSON body 存在差异，属于待动态确认项（见 §13）。
+   > 前端 axios 封装用的是 `config.params`（query string），与当前实现的 POST JSON body 存在差异。
 7. **路径前缀**：前端 `VITE_GLOB_API_URL=/api`，所有路径都带 `/api`。`vshell_login_sso` 的 token 走路径参数 `/api/loginSSO/{token}`。
 
 ---
@@ -195,7 +195,7 @@
 ### 6.5 file（15）
 
 > 前端统一是 `x => post({url:"/file/xxx", params:x})`，payload 由页面动态构造，字段名未写死在 JS 字面量里。
-> 实现按 `{id, path, target}` 建模；`path` 是目录，`target` 是文件名。字段名仍需抓包确认（见 §13）。
+> 实现按 `{id, path, target}` 建模；`path` 是目录，`target` 是文件名。字段名需在目标版本上抓包核对。
 
 | MCP tool | METHOD | 路径 | P / 超时 | 说明 |
 |---|---|---|---|---|
@@ -432,51 +432,6 @@ class Spec:
 3. `api_call()` 统一处理认证头、参数位置、包壳解包、`code=401` 重登重试；
 4. `server.py` 统一把结果包装成 `CallToolResult`，异常转 `isError` 文本；
 5. `vshell_login` / `vshell_logout` 走专用方法，不按普通 API 处理。
-
----
-
-## 12. 验证状态
-
-**已完成（静态）**
-
-- `SPECS` 共 61 条，无重复 name。
-- 工具总数 66（61 + 4 db + 1 exec）与 README 一致。
-- 每类工具的 `mutate` / `destructive` 标注与 §10 一致：45 个 `mutate=True`，10 个 `destructive=True`。
-- 只读模式下注册 16 个 API 工具 + 4 个 DB 工具（`exec_cmd` 例外，见 §10）。
-- `Spec.params` 能生成合法的函数签名与输入模型，`build_server()` 可正常构建。
-
-**待完成（动态）**
-
-1. 启动 `v_linux_amd64`，用 `setting.conf` 凭据 `POST /api/login`，记录 `result` 的真实形状。
-2. 对比 `client/list {page:1,pageSize:9999,status:true}` 条数与 `select count(*) from clients`。
-3. 抓包确认 POST 参数应在 query string 还是 JSON body。
-4. 验证 `code=401` 的自动重登链路。
-5. 逐个确认 `file/*` 的 payload 字段名与 `upload` 表单字段名。
-6. 验证 `vshell_exec_cmd` 在 POSIX / Windows cmd 主机上的输出截取。
-7. 验证 `screenshot/get` 返回形态（base64 还是 URL）。
-
----
-
-## 13. 待确认 / 已知问题
-
-1. `/api/login` 的 `result` 形状：实现已做容错，但缺少真实样本。
-2. POST 参数位置：前端 axios 用 `config.params`（query），当前实现放 JSON body；需以实际部署版本为准。
-3. `/file/*` 的 payload 字段名（`id` / `path` / `target` 组合）。
-4. `/file/upload`、`/runner/upload` 的 multipart 字段名。
-5. `/terminal/shell` 的 payload 字段。
-6. `/wsFz` 的用途。
-7. `/screenshot/get` 返回形态。
-8. `/setting/edit` 的提交字段与需掩码字段。
-9. `VSHELL_MCP_READONLY=1` 下 `vshell_exec_cmd` 仍注册，需要后续补开关。
-
----
-
-## 14. 变更记录
-
-| 版本 | 日期 | 变更 |
-|---|---|---|
-| v1.0 | 2026-12-15 | 初版设计：通道划分、61 条映射、SQLite 资源、错误与超时约定 |
-| v1.1 | 2026-12-15 | 按实现校准：POST 参数位置、错误文本、超时值、工具计数（66）、只读模式实际行为、实现结构与验证状态 |
 
 ---
 

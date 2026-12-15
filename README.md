@@ -228,13 +228,13 @@ pip install -e .
 python -c "from vshell_mcp.server import build_server; mcp = build_server(); print(mcp.name)"
 ```
 
-- 设计文档：[docs/mapping_design.md](docs/mapping_design.md)，含接口映射表、错误映射、超时预算和待确认事项。
+- 设计文档：[docs/mapping_design.md](docs/mapping_design.md)，含接口映射表、错误映射、超时预算与实现结构。
 - 工具定义集中在 [vshell_mcp/specs.py](vshell_mcp/specs.py)，声明式 `Spec` 自动生成函数签名与输入模型。
 - 仓库未包含自动化测试；接真实 vshell 前建议先跑一次 `vshell_dashboard_info` 做连通性检查。
 
 ## 已知限制
 
-- POST 接口目前把参数放在 JSON body，GET 接口放在 query string；若与目标 vshell 版本预期不一致，需要按设计文档的「待确认」清单抓包核对。
+- POST 接口目前把参数放在 JSON body，GET 接口放在 query string；若与目标 vshell 版本预期不一致，需要在目标版本上抓包核对。
 - 文件类接口的部分字段名依赖 vshell 前端动态构造，未做穷举校验。
 - `VSHELL_MCP_READONLY=1` 不会屏蔽 `vshell_exec_cmd`。
 - 敏感字段掩码目前只覆盖 SQLite 工具与 `vshell_setting_get`；其他 HTTP 工具按 vshell 原样返回。
