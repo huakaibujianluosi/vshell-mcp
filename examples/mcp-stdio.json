@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vshell-mcp": {
+      "command": "python",
+      "args": ["-m", "vshell_mcp"],
+      "env": {
+        "VSHELL_CONF_PATH": "/path/to/vshell/conf/setting.conf"
+      }
+    }
+  }
+}
