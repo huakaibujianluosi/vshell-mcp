@@ -1,6 +1,6 @@
-# vshell-mcp
+# vshell mcp
 
-vshell 4.9.3 的外挂 MCP 服务，用 Python 3.11 + 官方 `mcp`（FastMCP）实现。不修改 vshell 二进制，只通过 vshell 自己的 HTTP API、终端 WebSocket 和 SQLite 快照，把它的管理面暴露成 66 个 MCP 工具。
+vshell 4.9.3 的 MCP 服务，用 Python 3.11 + 官方 `mcp`（FastMCP）实现。不修改 vshell 二进制，只通过 vshell 自己的 HTTP API、终端 WebSocket 和 SQLite 快照，把它的管理面暴露成 66 个 MCP 工具。
 
 > 仅用于获得授权的安全测试环境。工具包含命令执行、文件读写、载荷生成与删除类操作，误用会造成实际影响。
 

@@ -1,9 +1,9 @@
-# vshell 4.9.3 外挂 MCP 服务 —— 接口映射设计
+# vshell 4.9.3 MCP 服务 —— 接口映射设计
 
 > 版本 v1.1 · 2026-12-15
 > 对应实现：`vshell-mcp` v0.1.0（Python 3.11 + FastMCP）
 > 对象：vshell 4.9.3 授权版（`v_linux_amd64`）
-> 前提约束：**外挂独立进程，不修改 vshell 二进制**
+> 前提约束：**独立进程，不修改 vshell 二进制**
 > 依据：内嵌前端 JS 的 API 契约（`vshell_js_api_usage.txt`）、`db/data.db` schema（`sqlite_schema_dump.txt`）、`conf/setting.conf`、路由注册函数 `sub_1883DE0` 静态分析（`decomp_1883DE0.txt`）。这些分析材料不随仓库分发。
 
 ---
